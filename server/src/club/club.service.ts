@@ -14,16 +14,17 @@ const DEFAULT_SEATS: Array<{
   capacity: number;
   position: [number, number, number];
 }> = [
-  { id: 'vip-1', label: 'VIP 1', kind: 'vip', capacity: 4, position: [-4.5, 0, -3.5] },
-  { id: 'vip-2', label: 'VIP 2', kind: 'vip', capacity: 4, position: [4.5, 0, -3.5] },
-  { id: 'booth-a', label: '부스 A', kind: 'booth', capacity: 3, position: [-5.2, 0, 1.2] },
-  { id: 'booth-b', label: '부스 B', kind: 'booth', capacity: 3, position: [5.2, 0, 1.2] },
-  { id: 'table-1', label: '테이블 1', kind: 'table', capacity: 2, position: [-2.8, 0, 3.2] },
-  { id: 'table-2', label: '테이블 2', kind: 'table', capacity: 2, position: [0, 0, 3.6] },
-  { id: 'table-3', label: '테이블 3', kind: 'table', capacity: 2, position: [2.8, 0, 3.2] },
-  { id: 'bar-1', label: '바 1', kind: 'bar', capacity: 1, position: [-1.2, 0, -4.8] },
-  { id: 'bar-2', label: '바 2', kind: 'bar', capacity: 1, position: [0, 0, -4.8] },
-  { id: 'bar-3', label: '바 3', kind: 'bar', capacity: 1, position: [1.2, 0, -4.8] },
+  // lounge / tables — separated from dance stage (stage around z <= 1)
+  { id: 'vip-1', label: 'VIP 1', kind: 'vip', capacity: 4, position: [-10, 0, 7.5] },
+  { id: 'vip-2', label: 'VIP 2', kind: 'vip', capacity: 4, position: [10, 0, 7.5] },
+  { id: 'booth-a', label: '부스 A', kind: 'booth', capacity: 3, position: [-11, 0, 3.2] },
+  { id: 'booth-b', label: '부스 B', kind: 'booth', capacity: 3, position: [11, 0, 3.2] },
+  { id: 'table-1', label: '테이블 1', kind: 'table', capacity: 2, position: [-4.8, 0, 9.2] },
+  { id: 'table-2', label: '테이블 2', kind: 'table', capacity: 2, position: [0, 0, 10.2] },
+  { id: 'table-3', label: '테이블 3', kind: 'table', capacity: 2, position: [4.8, 0, 9.2] },
+  { id: 'bar-1', label: '바 1', kind: 'bar', capacity: 1, position: [-2.2, 0, 11.4] },
+  { id: 'bar-2', label: '바 2', kind: 'bar', capacity: 1, position: [0, 0, 11.4] },
+  { id: 'bar-3', label: '바 3', kind: 'bar', capacity: 1, position: [2.2, 0, 11.4] },
 ];
 
 @Injectable()

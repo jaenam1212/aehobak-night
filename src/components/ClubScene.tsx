@@ -17,7 +17,7 @@ function DiscoBall() {
   })
 
   return (
-    <mesh ref={ref} position={[0, 5.2, 0]}>
+    <mesh ref={ref} position={[0, 5.6, -3.2]}>
       <icosahedronGeometry args={[0.55, 1]} />
       <meshStandardMaterial
         color="#f5f5f5"
@@ -69,8 +69,8 @@ function BeatLights() {
     lights.current.forEach((light, i) => {
       if (!light) return
       light.intensity = 1.2 + beat * 4.5
-      light.position.x = Math.cos(clock.elapsedTime * 0.7 + i) * 4
-      light.position.z = Math.sin(clock.elapsedTime * 0.7 + i) * 4
+      light.position.x = Math.cos(clock.elapsedTime * 0.7 + i) * 5
+      light.position.z = Math.sin(clock.elapsedTime * 0.7 + i) * 4 - 3
     })
   })
 
@@ -105,7 +105,7 @@ function NeonSign() {
   })
 
   return (
-    <group ref={ref} position={[0, 3.8, -6.2]}>
+    <group ref={ref} position={[0, 4.2, -9.6]}>
       <mesh position={[0, 0, -0.08]}>
         <boxGeometry args={[5.2, 1.4, 0.12]} />
         <meshStandardMaterial color="#0d1f14" />
@@ -133,32 +133,76 @@ function NeonSign() {
 function Floor() {
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <circleGeometry args={[9, 64]} />
-        <meshStandardMaterial color="#0f2418" metalness={0.4} roughness={0.35} />
+      {/* club base */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 1]} receiveShadow>
+        <planeGeometry args={[28, 26]} />
+        <meshStandardMaterial color="#08140e" metalness={0.2} roughness={0.7} />
       </mesh>
-      {Array.from({ length: 36 }).map((_, i) => {
-        const row = Math.floor(i / 6) - 2.5
+
+      {/* dance stage — raised, front half */}
+      <mesh position={[0, 0.12, -3]} receiveShadow>
+        <cylinderGeometry args={[5.4, 5.4, 0.24, 48]} />
+        <meshStandardMaterial color="#12281c" metalness={0.45} roughness={0.3} />
+      </mesh>
+      {Array.from({ length: 24 }).map((_, i) => {
+        const row = Math.floor(i / 6) - 1.5
         const col = (i % 6) - 2.5
         const warm = (row + col) % 2 === 0
         return (
           <mesh
-            key={i}
+            key={`stage-${i}`}
             rotation={[-Math.PI / 2, 0, 0]}
-            position={[col * 1.4, 0.01, row * 1.4]}
+            position={[col * 1.35, 0.25, -3 + row * 1.35]}
             receiveShadow
           >
-            <planeGeometry args={[1.25, 1.25]} />
+            <planeGeometry args={[1.2, 1.2]} />
             <meshStandardMaterial
-              color={warm ? '#1a3d28' : '#12281c'}
+              color={warm ? '#1a3d28' : '#0f2418'}
               emissive={warm ? '#3d7a2a' : '#1a4020'}
-              emissiveIntensity={0.15}
-              metalness={0.5}
-              roughness={0.3}
+              emissiveIntensity={0.22}
+              metalness={0.55}
+              roughness={0.28}
             />
           </mesh>
         )
       })}
+
+      {/* divider between stage and lounge */}
+      <mesh position={[0, 0.08, 2.4]}>
+        <boxGeometry args={[22, 0.12, 0.35]} />
+        <meshStandardMaterial color="#2a4a1f" emissive="#6a9a2a" emissiveIntensity={0.25} />
+      </mesh>
+      <mesh position={[-7, 0.55, 2.4]}>
+        <cylinderGeometry args={[0.06, 0.06, 1, 8]} />
+        <meshStandardMaterial color="#c9a227" metalness={0.7} roughness={0.3} />
+      </mesh>
+      <mesh position={[7, 0.55, 2.4]}>
+        <cylinderGeometry args={[0.06, 0.06, 1, 8]} />
+        <meshStandardMaterial color="#c9a227" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* lounge carpet */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 7.8]} receiveShadow>
+        <planeGeometry args={[22, 9.5]} />
+        <meshStandardMaterial color="#1a2818" metalness={0.15} roughness={0.85} />
+      </mesh>
+      {/* lounge pattern strips */}
+      {[-6, -2, 2, 6].map((x) => (
+        <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.02, 7.8]}>
+          <planeGeometry args={[0.08, 8.5]} />
+          <meshStandardMaterial color="#3d5c28" emissive="#2a4a1a" emissiveIntensity={0.2} />
+        </mesh>
+      ))}
+
+      {/* bar counter back of lounge */}
+      <mesh position={[0, 0.55, 12.2]}>
+        <boxGeometry args={[8, 1.1, 0.7]} />
+        <meshStandardMaterial color="#2c2118" metalness={0.25} roughness={0.55} />
+      </mesh>
+      <mesh position={[0, 1.15, 12.2]}>
+        <boxGeometry args={[8.2, 0.12, 0.9]} />
+        <meshStandardMaterial color="#3d2e20" metalness={0.4} roughness={0.4} />
+      </mesh>
     </group>
   )
 }
@@ -224,24 +268,33 @@ export function ClubScene({
   return (
     <>
       <color attach="background" args={['#06100b']} />
-      <fog attach="fog" args={['#06100b', 8, 22]} />
+      <fog attach="fog" args={['#06100b', 12, 32]} />
 
       <ambientLight intensity={0.25} color="#4a6b3a" />
       <hemisphereLight args={['#6b8f4e', '#0a1a12', 0.4]} />
       <spotLight
-        position={[0, 8, 2]}
+        position={[0, 9, -3]}
         angle={0.55}
         penumbra={0.6}
-        intensity={3}
+        intensity={3.2}
         color="#c8e6a0"
         castShadow
+      />
+      <spotLight
+        position={[0, 7, 8]}
+        angle={0.7}
+        penumbra={0.7}
+        intensity={1.6}
+        color="#ffb347"
       />
 
       <BeatLights />
       <DiscoBall />
       <NeonSign />
-      <NeonRing radius={3.2} y={0.05} color="#8bc34a" speed={1} />
-      <NeonRing radius={5.5} y={0.05} color="#ff9800" speed={1.4} />
+      <group position={[0, 0, -3]}>
+        <NeonRing radius={3.4} y={0.28} color="#8bc34a" speed={1} />
+        <NeonRing radius={5.2} y={0.28} color="#ff9800" speed={1.4} />
+      </group>
       <Floor />
 
       <SeatMarkers seats={seats} mySeatId={mySeatId} nearSeatId={nearSeat?.id ?? null} />
@@ -271,19 +324,23 @@ export function ClubScene({
         />
       )}
 
-      <Sparkles count={80} scale={[12, 6, 12]} size={3} speed={0.4} color="#d4ff8a" position={[0, 2, 0]} />
-      <Sparkles count={40} scale={[10, 4, 10]} size={5} speed={0.2} color="#ffb347" position={[0, 3, 0]} />
+      <Sparkles count={90} scale={[14, 6, 10]} size={3} speed={0.4} color="#d4ff8a" position={[0, 2.2, -3]} />
+      <Sparkles count={50} scale={[16, 4, 8]} size={4} speed={0.2} color="#ffb347" position={[0, 2.5, 8]} />
 
-      <mesh position={[0, 3, -6.5]}>
-        <boxGeometry args={[16, 7, 0.3]} />
+      <mesh position={[0, 3.5, -10.2]}>
+        <boxGeometry args={[28, 8, 0.35]} />
         <meshStandardMaterial color="#0a1810" />
       </mesh>
-      <mesh position={[-7.5, 3, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <boxGeometry args={[14, 7, 0.3]} />
+      <mesh position={[0, 3.5, 13.2]}>
+        <boxGeometry args={[28, 8, 0.35]} />
         <meshStandardMaterial color="#0a1810" />
       </mesh>
-      <mesh position={[7.5, 3, 0]} rotation={[0, -Math.PI / 2, 0]}>
-        <boxGeometry args={[14, 7, 0.3]} />
+      <mesh position={[-13.2, 3.5, 1]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[26, 8, 0.35]} />
+        <meshStandardMaterial color="#0a1810" />
+      </mesh>
+      <mesh position={[13.2, 3.5, 1]} rotation={[0, -Math.PI / 2, 0]}>
+        <boxGeometry args={[26, 8, 0.35]} />
         <meshStandardMaterial color="#0a1810" />
       </mesh>
     </>

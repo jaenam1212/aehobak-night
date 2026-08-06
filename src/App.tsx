@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Experience } from './components/Experience'
+import { VirtualJoystick } from './components/VirtualJoystick'
 import { PLAYABLE, NPCS, getCharacter, type CharacterId, type NpcDef } from './data/characters'
 import { useClubNet } from './net/useClubNet'
 import { fetchVoiceToken } from './net/clubSocket'
@@ -19,7 +20,7 @@ export default function App() {
   const [moveInput, setMoveInput] = useState({ x: 0, z: 0 })
   const [voiceMsg, setVoiceMsg] = useState<string | null>(null)
   const [bookingBusy, setBookingBusy] = useState(false)
-  const playerPosRef = useRef(new THREE.Vector3(0, 0, 2.5))
+  const playerPosRef = useRef(new THREE.Vector3(0, 0, 0.5))
   const character = phase === 'play' ? getCharacter(selectedId) : null
   const displayName = character?.name ?? '애호박'
 
@@ -119,9 +120,9 @@ export default function App() {
     leaveSeat,
   ])
 
-  const setAxis = (axis: 'x' | 'z', value: number) => {
-    setMoveInput((prev) => ({ ...prev, [axis]: value }))
-  }
+  const onStick = useCallback((input: { x: number; z: number }) => {
+    setMoveInput(input)
+  }, [])
 
   return (
     <div className={`app is-${phase}`}>
@@ -205,12 +206,12 @@ export default function App() {
               <span className={`hud-dot ${connected ? 'on' : ''}`} />
             </p>
             <p className="hud-hint">
-              WASD 이동 · E 대화 · F 좌석예약 · 온라인 {others.length}명
+              WASD · 터치 조이스틱 · E 대화 · F 예약 · 온라인 {others.length}명
             </p>
           </header>
 
-          <aside className="seat-panel">
-            <p className="seat-panel-title">부킹</p>
+          <aside className="seat-panel" data-no-stick>
+            <p className="seat-panel-title">부킹 · 라운지</p>
             <ul className="seat-list">
               {seats.map((s) => (
                 <li key={s.id} className={`seat-item status-${s.status}`}>
@@ -241,55 +242,16 @@ export default function App() {
             {voiceMsg && <p className="seat-msg">{voiceMsg}</p>}
           </aside>
 
-          <div className="pad" aria-label="이동">
-            <button
-              type="button"
-              className="pad-btn"
-              onPointerDown={() => setAxis('z', -1)}
-              onPointerUp={() => setAxis('z', 0)}
-              onPointerLeave={() => setAxis('z', 0)}
-            >
-              ↑
-            </button>
-            <div className="pad-row">
-              <button
-                type="button"
-                className="pad-btn"
-                onPointerDown={() => setAxis('x', -1)}
-                onPointerUp={() => setAxis('x', 0)}
-                onPointerLeave={() => setAxis('x', 0)}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="pad-btn"
-                onPointerDown={() => setAxis('z', 1)}
-                onPointerUp={() => setAxis('z', 0)}
-                onPointerLeave={() => setAxis('z', 0)}
-              >
-                ↓
-              </button>
-              <button
-                type="button"
-                className="pad-btn"
-                onPointerDown={() => setAxis('x', 1)}
-                onPointerUp={() => setAxis('x', 0)}
-                onPointerLeave={() => setAxis('x', 0)}
-              >
-                →
-              </button>
-            </div>
-          </div>
+          <VirtualJoystick onChange={onStick} disabled={talking || Boolean(mySeatId)} />
 
           {nearNpc && !talking && (
-            <button type="button" className="talk-fab" onClick={startTalk}>
+            <button type="button" className="talk-fab" data-no-stick onClick={startTalk}>
               {nearNpc.name}와 말하기
             </button>
           )}
 
           {talking && nearNpc && (
-            <div className="dialog" role="dialog" aria-modal="true">
+            <div className="dialog" role="dialog" aria-modal="true" data-no-stick>
               <p className="dialog-name">{nearNpc.name}</p>
               <p className="dialog-line">{nearNpc.lines[lineIndex]}</p>
               <button type="button" className="dialog-next" onClick={advanceTalk}>

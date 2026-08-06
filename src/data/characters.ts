@@ -55,12 +55,12 @@ export const NPCS: NpcDef[] = [
     name: 'DJ 줄기',
     hue: 0.35,
     scale: 0.9,
-    position: [-2.4, 0, -1.2],
+    position: [0, 0.18, -5.2],
     danceOffset: 0.4,
     lines: [
       '야… 여기가 그 애호박 나이트다.',
       '전국에 호박나이트만 있는 거, 알지?',
-      '오늘은 애호박이 메인이니까 줄기 세워.',
+      '스테이지는 여기, 테이블은 저쪽이다.',
     ],
   },
   {
@@ -68,7 +68,7 @@ export const NPCS: NpcDef[] = [
     name: '문지기 껍질',
     hue: 0.22,
     scale: 1.1,
-    position: [2.6, 0, 0.2],
+    position: [5.2, 0, -0.4],
     danceOffset: 1.1,
     lines: [
       '입장권? …애호박이면 통과.',
@@ -81,7 +81,7 @@ export const NPCS: NpcDef[] = [
     name: '단골 애호박',
     hue: 0.3,
     scale: 0.85,
-    position: [0.2, 0, -2.6],
+    position: [-2.2, 0.18, -3.4],
     danceOffset: 2.0,
     lines: [
       '여기 오면 왜인지 기분이 좋아져.',
@@ -94,12 +94,12 @@ export const NPCS: NpcDef[] = [
     name: '신입 애호박',
     hue: 0.18,
     scale: 0.8,
-    position: [-3.4, 0, 1.4],
+    position: [2.4, 0, 1.2],
     danceOffset: 1.6,
     lines: [
       '저… 여기가 진짜 나이트예요?',
-      '검이랑 방패는 어디에… 아, 없구나.',
-      'WASD로 움직이면 되는 거죠?!',
+      '테이블은 뒤에 따로 있대요.',
+      '화면 아무 데나 누르면 움직여요!',
     ],
   },
 ]

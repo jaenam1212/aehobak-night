@@ -7,7 +7,7 @@ import type { ClubClient } from '../net/clubSocket'
 import type { NetSeat } from '../net/types'
 
 const SPEED = 4.2
-const BOUNDS = 6.2
+const BOUNDS = 11.5
 const TALK_RANGE = 2.1
 const SEAT_RANGE = 1.8
 
@@ -168,7 +168,7 @@ export function Player({
   })
 
   return (
-    <group ref={group} position={[0, 0, 2.5]}>
+    <group ref={group} position={[0, 0, 0.5]}>
       <SquashKnight
         hue={character.hue}
         scale={character.scale}
